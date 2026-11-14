@@ -153,7 +153,7 @@
     animation: spin-slow-reverse 15s linear infinite;
   }
 
-  /* Matching neutral and burnt-orange comet rings. */
+  /* Matching neutral and green comet rings. */
   .portrait-halo {
     --halo-light: 101 93 83;
     --halo-track: rgb(101 93 83 / 0.18);
@@ -216,7 +216,7 @@
   }
 
   .portrait-halo-orbit {
-    --halo-light: 198 95 50; /* Matches accent.DEFAULT. */
+    --halo-light: var(--accent, 139 212 80); /* Matches accent.DEFAULT. */
     inset: 10px;
     border: 2px solid;
     @apply border-accent/30;

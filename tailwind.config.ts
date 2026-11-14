@@ -29,9 +29,9 @@ export default {
           950: '#0B0A09',
         },
         accent: {
-          DEFAULT: '#C65F32',
-          hover: '#D57043',
-          focus: '#A8441D',
+          DEFAULT: 'rgb(var(--accent, 139 212 80) / <alpha-value>)',
+          hover: 'rgb(var(--accent-hover, 153 217 101) / <alpha-value>)',
+          focus: 'rgb(var(--accent-focus, 61 116 26) / <alpha-value>)',
         },
         dark: {
           bg: '#12110F',
