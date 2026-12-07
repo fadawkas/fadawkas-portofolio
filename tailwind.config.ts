@@ -40,7 +40,7 @@ export default {
         },
         light: {
           bg: '#F4EFE6',
-          card: '#EAE3D8',
+          card: '#EFE8DD',
           border: '#DDD4C7',
         },
         notion: {

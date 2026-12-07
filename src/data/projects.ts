@@ -36,6 +36,12 @@ import flood2 from '../assets/projects/flood-2.webp';
 import nobi1 from '../assets/projects/nobi-1.webp';
 import nobi2 from '../assets/projects/nobi-2.webp';
 import nobi3 from '../assets/projects/nobi-3.webp';
+import middy1 from '../assets/projects/middy-1.webp';
+import middy2 from '../assets/projects/middy-2.webp';
+import middy3 from '../assets/projects/middy-3.webp';
+import dottie1 from '../assets/projects/dottie-1.webp';
+import dottie2 from '../assets/projects/dottie-2.webp';
+import dottie3 from '../assets/projects/dottie-3.webp';
 
 export const projects: Project[] = [
   {
@@ -82,7 +88,7 @@ export const projects: Project[] = [
     techStack: ['React', 'TypeScript', 'Express.js', 'FastAPI', 'MongoDB', 'OpenAI Whisper', 'Docker'],
     highlight: 'Recorded-Answer Transcription • Background Analysis',
     highlightType: 'Implemented capability',
-    images: [nobi1, nobi2, nobi3],
+    images: [nobi2, nobi1, nobi3],
     links: {
       github: 'https://github.com/fadawkas/nobi-interview-training',
     },
@@ -101,6 +107,23 @@ export const projects: Project[] = [
     images: [infraMon1, infraMon2, infraMon3],
     links: {
       github: 'https://github.com/fadawkas/heimops',
+    },
+  },
+  {
+    id: 'middy',
+    name: 'Meeting Point Algorithm Website',
+    category: 'Geospatial / Route Optimization',
+    description:
+      'A meetup planner for Jabodetabek that suggests where to meet based on how far each person would travel by car or motorcycle.',
+    problem: 'A midpoint on the map can still leave someone with a much longer trip by road.',
+    engineering: 'A SvelteKit app uses Leaflet for the interactive map and Photon for address search. The server samples candidate meeting points, snaps them to roads, and uses Valhalla distance matrices to shortlist them. It verifies the leading candidates with actual routes and ranks them by either the shortest longest trip or the smallest gap between the shortest and longest trips.',
+    limitation: 'Middy recommends the best spot among the candidates it checks. It compares road distance, not travel time, traffic, or toll costs.',
+    techStack: ['SvelteKit', 'TypeScript', 'Leaflet', 'Valhalla', 'OpenStreetMap', 'Photon'],
+    highlight: 'Minimize the Longest Trip • Balance Travel Distances',
+    highlightType: 'Implemented capability',
+    images: [middy1, middy2, middy3],
+    links: {
+      github: 'https://github.com/fadawkas/middy-meeting-algorithm',
     },
   },
   {
@@ -149,6 +172,22 @@ export const projects: Project[] = [
     images: [flood1, flood2],
     links: {
       github: 'https://github.com/fadawkas/Senamika_DataScience',
+    },
+  },
+  {
+    id: 'dottie-cycle-tracker',
+    name: 'Cycle Tracker Website',
+    category: 'Health & Wellness / Full-Stack',
+    description: 'A private, mobile-first menstrual cycle journal for logging periods and daily symptoms, reviewing patterns, and seeing an estimated date range for the next period.',
+    problem: 'Make daily tracking quick while keeping a clear distinction between what someone logged and what the app estimates.',
+    engineering: 'The React interface brings together Today, Calendar, Insights, and Settings. A Fastify API uses Better Auth sessions to scope PostgreSQL records to the signed-in account. Period dates are stored separately from daily check-ins, so symptom and mood entries do not feed into the next-period estimate.',
+    limitation: 'Forecasts are estimates, not confirmation of ovulation or guidance for contraception. Variable or incomplete history can suppress an estimate.',
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Fastify', 'Better Auth', 'PostgreSQL', 'Docker Compose'],
+    highlight: 'The calendar separates recorded periods from estimated cycle windows. Users can export or delete their tracking data.',
+    highlightType: 'Implemented capability',
+    images: [dottie1, dottie2, dottie3],
+    links: {
+      github: 'https://github.com/fadawkas/dottie-cycle-tracker',
     },
   },
 ];

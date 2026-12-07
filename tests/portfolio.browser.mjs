@@ -13,6 +13,8 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   await page.evaluate(() => globalThis.localStorage.setItem('theme', 'dark'));
   await page.reload();
   await page.evaluate(() => document.fonts.ready);
+  const cursorTrail = page.locator('.cursor-trail');
+  assert(await cursorTrail.isHidden(), 'Reduced motion disables the fluid cursor');
 
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -29,15 +31,60 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   const immediateY = await page.evaluate(() => scrollY);
   await page.waitForTimeout(120);
   assert(immediateY > 0 && Math.abs(await page.evaluate(() => scrollY) - immediateY) < 2, 'Reduced-motion hero navigation is immediate');
-  assert(await page.locator('#projects article').count() === 7, 'All seven projects are present');
+  const showcase = page.getByRole('region', { name: 'Project showcase' });
+  const title = showcase.getByRole('heading', { level: 3 });
+  const next = showcase.getByRole('button', { name: 'Next project', exact: true });
+  const previous = showcase.getByRole('button', { name: 'Previous project', exact: true });
+  const flagship = 'Agentic AI Voice Helpline';
+  const middyTitle = 'Meeting Point Algorithm Website';
+  const dottieTitle = 'Cycle Tracker Website';
+  const expectedTitles = [flagship, 'RAG-Based Criminal Law Consultation', 'AI Interview Training Platform',
+    'Real-Time Infrastructure Monitoring', middyTitle, 'ML-Based Phishing Detection',
+    'NLP Fitness Recommendation System', 'ML-Based Flood Prediction', dottieTitle];
+  assert(await title.innerText() === flagship, 'Voice helpline is the flagship project');
+  assert(await showcase.getByRole('link', { name: /^GitHub:/ }).getAttribute('href') === 'https://github.com/fadawkas/agentic-ai-helpline', 'Flagship links to its repository');
+  await previous.focus();
+  await page.keyboard.press('ArrowLeft');
+  assert(await title.innerText() === dottieTitle, 'Left arrow wraps to the last project');
+  await page.keyboard.press('ArrowRight');
+  assert(await title.innerText() === flagship, 'Right arrow wraps back to the flagship');
+  assert(await previous.evaluate((element) => element === element.ownerDocument.activeElement), 'Keyboard navigation preserves control focus');
+  for (const [neighbor, returnArrow] of [[dottieTitle, next], [expectedTitles[1], previous]]) {
+    const preview = showcase.getByRole('button', { name: `Show ${neighbor}`, exact: true });
+    await preview.hover();
+    await page.waitForFunction((button) => {
+      const style = globalThis.getComputedStyle(button.parentElement);
+      return style.boxShadow !== 'none' && style.opacity === '1';
+    }, await preview.elementHandle());
+    assert(await title.innerText() === flagship, `Hover highlights ${neighbor} without centering it`);
+    assert(await preview.evaluate((button) => button.closest('.project-showcase-stage').scrollLeft === 0), 'Hovering a neighboring preview does not scroll the stage');
+    await preview.click();
+    assert(await title.innerText() === neighbor, `Clicking ${neighbor} centers it`);
+    assert(await page.getByRole('dialog').count() === 0, 'Clicking a side photo does not open the case study');
+    await returnArrow.click();
+  }
 
-  const cards = page.locator('#projects article');
-  assert(await page.getByRole('list', { name: 'System flow' }).count() === 0, 'Project cards do not show system flows');
-  const expectedTitles = await cards.locator('h3').allTextContents();
-  assert(expectedTitles[0] === 'Agentic AI Voice Helpline', 'Voice helpline is the flagship project');
-  assert(await cards.first().getByRole('link', { name: /^GitHub:/ }).getAttribute('href') === 'https://github.com/fadawkas/agentic-ai-helpline', 'Flagship links to its repository');
+  const photoButton = (name) => showcase.getByRole('button', { name: `Open case study: ${name}`, exact: true });
+  const photoDialog = page.getByRole('dialog');
+  await photoButton(flagship).click();
+  assert(await photoDialog.getByRole('heading', { name: flagship, exact: true }).isVisible(), 'Clicking the centered photo opens its case study');
+  await page.keyboard.press('Escape');
+  await photoDialog.waitFor({ state: 'detached' });
+  assert(await photoButton(flagship).evaluate((button) => button === button.ownerDocument.activeElement), 'Closing the case study returns focus to the photo');
+  await page.keyboard.press('ArrowRight');
+  assert(await photoButton(expectedTitles[1]).evaluate((button) => button === button.ownerDocument.activeElement), 'Arrow navigation moves focus to the newly centered photo');
+  await page.keyboard.press('Enter');
+  assert(await photoDialog.getByRole('heading', { name: expectedTitles[1], exact: true }).isVisible(), 'Enter opens the newly centered case study');
+  await page.keyboard.press('Escape');
+  await photoDialog.waitFor({ state: 'detached' });
+  await previous.click();
+
   for (let index = 0; index < expectedTitles.length; index++) {
-    const opener = cards.nth(index).getByRole('button', { name: /^View case study:/ });
+    assert(await title.innerText() === expectedTitles[index], `Project ${index + 1} appears in the original order`);
+    assert(await showcase.locator('[aria-live] [aria-hidden]').innerText() === `${String(index + 1).padStart(2, '0')} / ${String(expectedTitles.length).padStart(2, '0')}`, 'Counter matches the active project');
+    const preview = showcase.getByRole('img', { name: `${expectedTitles[index]} screenshot` });
+    await preview.evaluate((image) => image.decode());
+    const opener = showcase.getByRole('button', { name: `View case study: ${expectedTitles[index]}` });
     await opener.focus();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog');
@@ -49,6 +96,19 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
       assert(await dialog.getByRole('link', { name: 'Live Demo' }).count() === 0, 'No unconfirmed live demo is advertised');
     }
     assert(await page.evaluate(() => document.activeElement.getAttribute('aria-label') === 'Close dialog'), 'Dialog receives keyboard focus');
+    const projectTitle = expectedTitles[index];
+    if (projectTitle === middyTitle || projectTitle === dottieTitle) {
+      const repo = projectTitle === middyTitle ? 'middy-meeting-algorithm' : 'dottie-cycle-tracker';
+      assert(await dialog.getByRole('link', { name: 'View on GitHub' }).getAttribute('href') === `https://github.com/fadawkas/${repo}`, `${projectTitle} links to its repository`);
+      const gallery = dialog.getByRole('region', { name: `${projectTitle} screenshots` });
+      for (const number of [1, 2, 3]) {
+        if (number > 1) await gallery.getByRole('button', { name: `Next ${projectTitle} screenshot` }).click();
+        const screenshot = gallery.getByRole('img', { name: `${projectTitle} screenshot ${number}` });
+        await screenshot.evaluate((image) => image.decode());
+        assert(await screenshot.evaluate((image) => image.naturalWidth > 0), `${projectTitle} screenshot ${number} loads`);
+      }
+      await dialog.getByRole('button', { name: 'Close dialog' }).focus();
+    }
     const scrollBody = dialog.locator('.project-dialog-scroll');
     const headerStayedFixed = await dialog.evaluate((element) => {
       const header = element.querySelector('h2');
@@ -76,9 +136,11 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
     await page.waitForTimeout(30);
     assert(await opener.evaluate((element) => element === element.ownerDocument.activeElement), 'Focus returns to the case-study opener');
     assert(!await page.locator('#root').evaluate((element) => element.inert), 'Background is restored after closing');
+    await next.click();
   }
+  assert(await title.innerText() === flagship, 'Next project wraps after all nine projects');
 
-  const firstOpener = cards.first().getByRole('button', { name: /^View case study:/ });
+  const firstOpener = showcase.getByRole('button', { name: `View case study: ${flagship}` });
   await firstOpener.click();
   await page.keyboard.press('Escape');
   await firstOpener.focus();
@@ -88,14 +150,26 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   await page.keyboard.press('Escape');
   await page.getByRole('dialog').waitFor({ state: 'detached' });
 
-  const firstPreview = cards.first().getByRole('region');
-  await firstPreview.getByRole('button', { name: /^Next / }).click();
-  assert(await cards.first().locator('figcaption').innerText().then((text) => text.includes('Image 2 of 3')), 'Carousel pointer action updates visible image status');
-  await firstPreview.getByRole('button', { name: /^Next / }).click();
-  assert(await cards.first().locator('figcaption').innerText().then((text) => text.includes('Image 3 of 3')), 'Flagship carousel reaches the third screenshot');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  await firstOpener.click();
+  const firstPreview = page.getByRole('dialog').getByRole('region', { name: `${flagship} screenshots` });
+  const nextScreenshot = firstPreview.getByRole('button', { name: /^Next / });
+  const imageChangedBeforePaint = await nextScreenshot.evaluate(async (button) => {
+    button.click();
+    await new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+    const activeImage = button.closest('[role="region"]').querySelector('img:not([aria-hidden="true"])');
+    return activeImage?.alt.endsWith('screenshot 2');
+  });
+  assert(imageChangedBeforePaint, 'Next screenshot becomes active on the next frame with motion enabled');
+  await nextScreenshot.press('Enter');
+  assert(await firstPreview.getByRole('img', { name: `${flagship} screenshot 3` }).count() === 1, 'Flagship case study reaches the third screenshot by keyboard');
   await firstPreview.getByRole('button', { name: /screenshot 1$/ }).click();
-  assert(await cards.first().locator('figcaption').innerText().then((text) => text.includes('Image 1 of 3')), 'Carousel dot returns to first image');
+  assert(await firstPreview.getByRole('img', { name: `${flagship} screenshot 1` }).count() === 1, 'Screenshot pagination returns to the first image');
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
 
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(baseURL);
   const menu = page.getByRole('button', { name: 'Open menu', exact: true });
@@ -123,5 +197,31 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   assert(!await page.locator('html').evaluate((element) => element.classList.contains('dark')), 'Theme choice persists after reload');
   await page.getByRole('button', { name: 'Switch to dark mode', exact: true }).click();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  if (await cursorTrail.isVisible()) {
+    await page.mouse.move(160, 280);
+    await page.waitForFunction(() => document.querySelector('.cursor-trail').style.opacity === '1');
+    await page.mouse.move(260, 320);
+    await page.waitForFunction(() => {
+      const trail = document.querySelector('.cursor-trail');
+      const bounds = trail.getBoundingClientRect();
+      const [head, drop] = trail.querySelectorAll('circle');
+      return bounds.left + head.cx.baseVal.value === 260
+        && bounds.top + head.cy.baseVal.value === 320
+        && head.cx.baseVal.value - drop.cx.baseVal.value > 10;
+    });
+    checks.push('The fluid cursor tracks the pointer with a lagging droplet');
+    await page.waitForFunction(() => {
+      const [head, drop] = document.querySelectorAll('.cursor-trail circle');
+      return head.cx.baseVal.value === drop.cx.baseVal.value && head.cy.baseVal.value === drop.cy.baseVal.value;
+    });
+    checks.push('The droplet merges into the cursor when the pointer stops');
+    await page.locator('html').dispatchEvent('pointerleave');
+    assert(await cursorTrail.evaluate((element) => element.style.opacity === '0'), 'The fluid cursor hides on pointer exit');
+    await page.mouse.move(261, 320);
+    await page.waitForFunction(() => document.querySelector('.cursor-trail').style.opacity === '1');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await cursorTrail.waitFor({ state: 'hidden' });
+    checks.push('The fluid cursor hides when reduced motion is enabled at runtime');
+  }
   return checks;
 }

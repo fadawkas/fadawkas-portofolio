@@ -113,19 +113,22 @@ export function ProjectDetailsDialog({ project, isOpen, onClose, openerRef }: Pr
               data-lenis-prevent
               className="relative flex w-full max-w-5xl max-h-[90dvh] min-h-0 flex-col overflow-hidden
                          bg-white dark:bg-dark-card
-                         rounded-3xl
+                         rounded-2xl sm:rounded-3xl
                          shadow-[0_25px_70px_-20px_rgba(0,0,0,0.45)]
                          border border-light-border dark:border-dark-border
                          ring-1 ring-black/5 dark:ring-white/5
                          pointer-events-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex shrink-0 items-start gap-4 border-b border-light-border dark:border-dark-border px-5 py-5 sm:px-10 sm:py-7">
-                <div className="min-w-0 flex-1 space-y-2">
-                  <h2 id="project-dialog-title" className="text-xl sm:text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white">
+              <div className="flex shrink-0 items-start gap-4 border-b border-light-border px-4 py-4 dark:border-dark-border sm:px-10 sm:py-6">
+                <div className="min-w-0 flex-1">
+                  <h2 id="project-dialog-title" className="text-balance text-xl font-bold leading-tight tracking-tight text-notion-black dark:text-white sm:text-3xl lg:text-4xl">
                     {project.name}
                   </h2>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">{project.category}</p>
+                  <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-gray-300 sm:text-sm">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-focus dark:bg-accent" />
+                    {project.category}
+                  </p>
                 </div>
                 <button
                   ref={closeButtonRef}
@@ -133,21 +136,28 @@ export function ProjectDetailsDialog({ project, isOpen, onClose, openerRef }: Pr
                   aria-label="Close dialog"
                   className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  <X className="w-5 h-5" />
+                  <X aria-hidden="true" className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="project-dialog-scroll min-h-0 overflow-y-auto overscroll-contain" data-lenis-prevent>
-                <div className="px-5 py-7 sm:px-10 sm:py-9">
-                  <p className="max-w-[65ch] text-lg sm:text-xl leading-relaxed tracking-tight text-gray-700 dark:text-gray-200">
-                    {project.description}
-                  </p>
+                <div className="bg-light-card px-4 pb-2 pt-4 dark:bg-dark-bg/60 sm:px-10 sm:pt-7">
+                  <ProjectCarousel images={project.images} projectName={project.name} />
                 </div>
 
-                <div className="border-y border-gray-200 dark:border-white/10 bg-light-card dark:bg-black/20 p-4 sm:px-10 sm:py-8">
-                  <div className="overflow-hidden rounded-lg border border-black/10 dark:border-white/10 shadow-sm">
-                    <ProjectCarousel images={project.images} projectName={project.name} isDialog />
-                  </div>
+                <div className="space-y-6 px-5 pt-7 sm:px-10 sm:pt-9">
+                  <p className="max-w-[65ch] text-base leading-relaxed text-gray-700 dark:text-gray-200 sm:text-xl">
+                    {project.description}
+                  </p>
+                  <section aria-label={project.highlightType} className="border-y border-light-border py-5 dark:border-white/15 sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-5">
+                    <h3 className="mb-2 text-sm font-semibold text-gray-600 dark:text-gray-300 sm:mb-0 sm:pt-1.5">{project.highlightType}</h3>
+                    <div>
+                      <p className="text-pretty text-lg font-semibold leading-snug tracking-tight text-notion-black dark:text-white sm:text-2xl">{project.highlight}</p>
+                      {project.highlightType === 'Reported metric' && (
+                        <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">Reported project evaluation result. See the repository for evaluation details and context.</p>
+                      )}
+                    </div>
+                  </section>
                 </div>
 
                 <div className="grid grid-cols-1 gap-10 px-5 py-8 sm:px-10 sm:py-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10">
@@ -161,13 +171,6 @@ export function ProjectDetailsDialog({ project, isOpen, onClose, openerRef }: Pr
                       <p className="text-base text-gray-700 dark:text-gray-200 leading-7 text-left sm:text-justify">{project.engineering}</p>
                     </section>
 
-                    <section aria-label={project.highlightType} className="space-y-4 border-t border-gray-200 dark:border-white/10 pt-8">
-                      <SectionHeader label={project.highlightType} />
-                      <p className="text-base font-semibold leading-7 text-notion-black dark:text-white">{project.highlight}</p>
-                      {project.highlightType === 'Reported metric' && (
-                        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">Reported project evaluation result. See the repository for evaluation details and context.</p>
-                      )}
-                    </section>
 
                     {project.limitation && (
                       <p className="border-t border-gray-200 dark:border-white/10 pt-5 text-sm leading-7 text-gray-600 dark:text-gray-300">

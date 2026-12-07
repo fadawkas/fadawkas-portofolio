@@ -75,6 +75,74 @@
   }
 }
 
+.project-showcase-stage {
+  --preview-width: 64%;
+  position: relative;
+  aspect-ratio: 25 / 9;
+  overflow: clip;
+  perspective: 1000px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.project-showcase-slide {
+  position: absolute;
+  inset: 0.5rem auto 0.5rem calc((100% - var(--preview-width)) / 2);
+  width: var(--preview-width);
+  overflow: hidden;
+  border-radius: 0.75rem;
+  opacity: 0.72;
+  transition: box-shadow 180ms ease, opacity 180ms ease, scale 180ms ease;
+  @apply border border-black/15 bg-light-card dark:border-white/20 dark:bg-dark-bg;
+}
+
+.project-showcase-slide[data-offset='0'] {
+  z-index: 1;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-showcase-slide:hover {
+    opacity: 1;
+    @apply border-accent-focus ring-2 ring-accent ring-offset-0 dark:border-accent;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-showcase-slide:hover {
+    scale: 1.025;
+  }
+}
+
+.project-showcase-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.project-showcase-preview {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.project-showcase-preview:focus-visible {
+  outline-offset: -4px;
+}
+
+.project-showcase-arrow {
+  @apply flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 text-notion-black transition-colors hover:bg-gray-200 dark:border-white/20 dark:text-white dark:hover:bg-white/10;
+}
+
+@media (max-width: 639px) {
+  .project-showcase-stage {
+    --preview-width: 86%;
+    aspect-ratio: 2.08;
+    perspective: 1500px;
+  }
+}
+
 .project-dialog-scroll {
   scrollbar-width: thin;
   scrollbar-color: #B9B0A4 transparent;
@@ -155,8 +223,8 @@
 
   /* Matching neutral and green comet rings. */
   .portrait-halo {
-    --halo-light: 101 93 83;
-    --halo-track: rgb(101 93 83 / 0.18);
+    --halo-light: 18 17 15;
+    --halo-track: rgb(var(--halo-light) / 0.15);
     position: absolute;
     inset: -36px;
     z-index: 1;
@@ -168,11 +236,22 @@
 
   html.dark .portrait-halo {
     --halo-light: 244 239 230;
-    --halo-track: rgb(244 239 230 / 0.17);
   }
 
   .portrait-halo-inner,
   .portrait-halo-orbit {
+    --halo-angle: -78deg;
+    --halo-comet: conic-gradient(
+      from var(--halo-angle),
+      transparent 0deg,
+      rgb(var(--halo-light) / 0.04) 14deg,
+      rgb(var(--halo-light) / 0.15) 33deg,
+      rgb(var(--halo-light) / 0.38) 54deg,
+      rgb(var(--halo-light) / 0.74) 70deg,
+      rgb(var(--halo-light)) 78deg,
+      rgb(var(--halo-light) / 0.4) 80deg,
+      transparent 86deg 360deg
+    );
     position: absolute;
     border-radius: 50%;
   }
@@ -184,53 +263,41 @@
   }
 
   .portrait-halo-inner::before,
-  .portrait-halo-orbit::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: inherit;
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 0);
-  }
-
-  .portrait-halo-inner::before {
-    background: conic-gradient(
-      transparent 0deg 312deg,
-      rgb(var(--halo-light) / 0.08) 324deg,
-      rgb(var(--halo-light) / 0.35) 344deg,
-      rgb(var(--halo-light) / 0.95) 359deg,
-      transparent 360deg
-    );
-  }
-
+  .portrait-halo-orbit::before,
   .portrait-halo-inner::after,
   .portrait-halo-orbit::after {
     content: '';
     position: absolute;
-    top: -2px;
-    left: 50%;
-    width: 22px;
-    height: 22px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(var(--halo-light) / 0.55), rgb(var(--halo-light) / 0.12) 30%, transparent 70%);
+    border-radius: inherit;
+    background: var(--halo-comet);
+  }
+
+  .portrait-halo-inner::before,
+  .portrait-halo-orbit::before {
+    inset: -3px;
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px) calc(100% - 1px), transparent 100%);
+  }
+
+  .portrait-halo-inner::after,
+  .portrait-halo-orbit::after {
+    inset: -13px;
+    opacity: 0.55;
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - 24px),
+      #0004 calc(100% - 17px),
+      #000 calc(100% - 12px),
+      #0004 calc(100% - 7px),
+      transparent 100%
+    );
   }
 
   .portrait-halo-orbit {
     --halo-light: var(--accent, 139 212 80); /* Matches accent.DEFAULT. */
     inset: 10px;
     border: 2px solid;
-    @apply border-accent/30;
-    animation: halo-satellite 22s linear infinite;
-  }
-
-  .portrait-halo-orbit::before {
-    background: conic-gradient(
-      transparent 0deg,
-      rgb(var(--halo-light) / 0.95) 1deg,
-      rgb(var(--halo-light) / 0.35) 16deg,
-      rgb(var(--halo-light) / 0.08) 36deg,
-      transparent 48deg 360deg
-    );
+    @apply border-accent/25;
+    animation: halo-satellite 22s linear infinite reverse;
   }
 
   @keyframes halo-reveal {
@@ -244,19 +311,14 @@
   }
 
   @keyframes halo-satellite {
-    from { transform: rotate(55deg); }
-    to { transform: rotate(-305deg); }
+    from { transform: rotate(-55deg) scaleX(-1); }
+    to { transform: rotate(305deg) scaleX(-1); }
   }
 
   @media (max-width: 1279px) {
     .portrait-halo { inset: -28px; }
     .portrait-halo-inner { inset: 25px; }
     .portrait-halo-orbit { inset: 8px; }
-  }
-
-  @media (max-width: 639px) {
-    .portrait-halo-inner::after,
-    .portrait-halo-orbit::after { width: 14px; height: 14px; }
   }
 
   /* Marquee scroll animation */
@@ -281,23 +343,17 @@
     opacity: 0.025;
   }
 
-  /* Cursor spotlight effect — fixed global overlay */
-  html.dark .spotlight-radial {
-    background: radial-gradient(
-      600px circle at var(--spotlight-x) var(--spotlight-y),
-      rgba(244, 239, 230, 0.06),
-      transparent 40%
-    );
-    mix-blend-mode: plus-lighter;
+  .cursor-trail {
+    display: none;
+    opacity: 0;
   }
 
-  html:not(.dark) .spotlight-radial {
-    background: radial-gradient(
-      500px circle at var(--spotlight-x) var(--spotlight-y),
-      rgba(18, 17, 15, 0.10),
-      transparent 50%
-    );
-    mix-blend-mode: multiply;
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cursor-trail {
+      @apply fixed left-0 top-0 block;
+      z-index: 60;
+      mix-blend-mode: difference;
+    }
   }
 
   /* Custom scrollbar for dark mode */
@@ -351,5 +407,5 @@
   }
 
   .portrait-halo-inner { transform: rotate(-40deg); }
-  .portrait-halo-orbit { transform: rotate(55deg); }
+  .portrait-halo-orbit { transform: rotate(-55deg) scaleX(-1); }
 }
