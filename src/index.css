@@ -60,6 +60,25 @@
   }
 }
 
+/* Bibata Modern Ice artwork and its license are in public/cursors/bibata. */
+@media (pointer: fine) and (forced-colors: none) {
+  html {
+    cursor: url('/cursors/bibata/arrow.svg') 6 2, default;
+  }
+
+  :where(p, h1, h2, h3, h4, li):not(:where(a *, button *)) {
+    cursor: url('/cursors/bibata/text.svg') 14 14, text;
+  }
+
+  a[href], button:not(:disabled) {
+    cursor: url('/cursors/bibata/hand.svg') 12 2, pointer;
+  }
+
+  button:disabled {
+    cursor: url('/cursors/bibata/not-allowed.svg') 14 14, not-allowed;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -124,7 +143,6 @@
 .project-showcase-preview {
   position: absolute;
   inset: 0;
-  cursor: pointer;
 }
 
 .project-showcase-preview:focus-visible {
@@ -221,7 +239,7 @@
     animation: spin-slow-reverse 15s linear infinite;
   }
 
-  /* Matching neutral and green comet rings. */
+  /* Theme-aware portrait ring. */
   .portrait-halo {
     --halo-light: 18 17 15;
     --halo-track: rgb(var(--halo-light) / 0.15);
@@ -238,8 +256,7 @@
     --halo-light: 244 239 230;
   }
 
-  .portrait-halo-inner,
-  .portrait-halo-orbit {
+  .portrait-halo-inner {
     --halo-angle: -78deg;
     --halo-comet: conic-gradient(
       from var(--halo-angle),
@@ -254,32 +271,25 @@
     );
     position: absolute;
     border-radius: 50%;
-  }
-
-  .portrait-halo-inner {
     inset: 33px;
     border: 2px solid var(--halo-track);
     animation: halo-comet 12s linear infinite;
   }
 
   .portrait-halo-inner::before,
-  .portrait-halo-orbit::before,
-  .portrait-halo-inner::after,
-  .portrait-halo-orbit::after {
+  .portrait-halo-inner::after {
     content: '';
     position: absolute;
     border-radius: inherit;
     background: var(--halo-comet);
   }
 
-  .portrait-halo-inner::before,
-  .portrait-halo-orbit::before {
+  .portrait-halo-inner::before {
     inset: -3px;
     mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px) calc(100% - 1px), transparent 100%);
   }
 
-  .portrait-halo-inner::after,
-  .portrait-halo-orbit::after {
+  .portrait-halo-inner::after {
     inset: -13px;
     opacity: 0.55;
     mask: radial-gradient(
@@ -292,14 +302,6 @@
     );
   }
 
-  .portrait-halo-orbit {
-    --halo-light: var(--accent, 139 212 80); /* Matches accent.DEFAULT. */
-    inset: 10px;
-    border: 2px solid;
-    @apply border-accent/25;
-    animation: halo-satellite 22s linear infinite reverse;
-  }
-
   @keyframes halo-reveal {
     from { --halo-reveal: 55deg; opacity: 0; }
     to { --halo-reveal: 360deg; opacity: 1; }
@@ -310,15 +312,9 @@
     to { transform: rotate(320deg); }
   }
 
-  @keyframes halo-satellite {
-    from { transform: rotate(-55deg) scaleX(-1); }
-    to { transform: rotate(305deg) scaleX(-1); }
-  }
-
   @media (max-width: 1279px) {
     .portrait-halo { inset: -28px; }
     .portrait-halo-inner { inset: 25px; }
-    .portrait-halo-orbit { inset: 8px; }
   }
 
   /* Marquee scroll animation */
@@ -343,17 +339,34 @@
     opacity: 0.025;
   }
 
-  .cursor-trail {
-    display: none;
-    opacity: 0;
+  .cursor-grid {
+    --cursor-grid-cell: 60px;
+    --cursor-grid-line: rgb(18 17 15 / 0.075);
+    --cursor-grid-accent: var(--accent-focus, 61 116 26);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-image: linear-gradient(to right, var(--cursor-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--cursor-grid-line) 1px, transparent 1px);
+    background-size: var(--cursor-grid-cell) var(--cursor-grid-cell);
+    mask-image: linear-gradient(to bottom, transparent 9%, black 32%, black 62%, transparent),
+      linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+    mask-composite: intersect;
   }
 
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .cursor-trail {
-      @apply fixed left-0 top-0 block;
-      z-index: 60;
-      mix-blend-mode: difference;
-    }
+  .dark .cursor-grid {
+    --cursor-grid-line: rgb(244 239 230 / 0.11);
+    --cursor-grid-accent: var(--accent, 139 212 80);
+  }
+
+  .cursor-grid__cell {
+    position: absolute;
+    width: calc(var(--cursor-grid-cell) + 1px);
+    height: calc(var(--cursor-grid-cell) + 1px);
+    box-shadow: inset 0 0 0 1px rgb(var(--cursor-grid-accent) / 0.46);
+    background: rgb(var(--cursor-grid-accent) / 0.12);
   }
 
   /* Custom scrollbar for dark mode */
@@ -397,8 +410,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .portrait-halo,
-  .portrait-halo-inner,
-  .portrait-halo-orbit {
+  .portrait-halo-inner {
     animation: none !important;
   }
 
@@ -407,5 +419,4 @@
   }
 
   .portrait-halo-inner { transform: rotate(-40deg); }
-  .portrait-halo-orbit { transform: rotate(-55deg) scaleX(-1); }
 }

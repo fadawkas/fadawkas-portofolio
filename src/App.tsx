@@ -9,7 +9,6 @@ import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { SmoothScroll } from './components/motion/SmoothScroll';
-import { CursorTrail } from './components/motion/CursorTrail';
 import { useTheme } from './hooks/useTheme';
 import { useActiveSection } from './hooks/useActiveSection';
 import { MotionConfig } from 'framer-motion';
@@ -22,7 +21,6 @@ function App() {
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
         <div className="min-h-screen bg-white dark:bg-dark-bg transition-colors duration-300">
-          <CursorTrail />
           <a href="#main-content" className="skip-link">Skip to content</a>
           <Navbar theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
           <main id="main-content" tabIndex={-1}>

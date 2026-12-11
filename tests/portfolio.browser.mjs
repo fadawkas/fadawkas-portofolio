@@ -13,8 +13,15 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   await page.evaluate(() => globalThis.localStorage.setItem('theme', 'dark'));
   await page.reload();
   await page.evaluate(() => document.fonts.ready);
-  const cursorTrail = page.locator('.cursor-trail');
-  assert(await cursorTrail.isHidden(), 'Reduced motion disables the fluid cursor');
+  const cursorGrid = page.locator('#home .cursor-grid');
+  const gridCells = cursorGrid.locator('.cursor-grid__cell');
+  const gridBounds = await cursorGrid.boundingBox();
+  const heroBounds = await page.locator('#home').boundingBox();
+  const summaryBounds = await page.getByRole('heading', { name: 'AI-Powered Systems' }).boundingBox();
+  assert(gridBounds.x === heroBounds.x && gridBounds.width === heroBounds.width
+    && gridBounds.y + gridBounds.height < summaryBounds.y, 'The grid spans the hero intro without covering the skills summary');
+  await page.locator('#home h1').hover();
+  assert(await cursorGrid.isVisible() && await gridCells.count() === 0, 'Reduced motion keeps the hero grid static');
 
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -197,31 +204,22 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   assert(!await page.locator('html').evaluate((element) => element.classList.contains('dark')), 'Theme choice persists after reload');
   await page.getByRole('button', { name: 'Switch to dark mode', exact: true }).click();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  if (await cursorTrail.isVisible()) {
-    await page.mouse.move(160, 280);
-    await page.waitForFunction(() => document.querySelector('.cursor-trail').style.opacity === '1');
-    await page.mouse.move(260, 320);
-    await page.waitForFunction(() => {
-      const trail = document.querySelector('.cursor-trail');
-      const bounds = trail.getBoundingClientRect();
-      const [head, drop] = trail.querySelectorAll('circle');
-      return bounds.left + head.cx.baseVal.value === 260
-        && bounds.top + head.cy.baseVal.value === 320
-        && head.cx.baseVal.value - drop.cx.baseVal.value > 10;
-    });
-    checks.push('The fluid cursor tracks the pointer with a lagging droplet');
-    await page.waitForFunction(() => {
-      const [head, drop] = document.querySelectorAll('.cursor-trail circle');
-      return head.cx.baseVal.value === drop.cx.baseVal.value && head.cy.baseVal.value === drop.cy.baseVal.value;
-    });
-    checks.push('The droplet merges into the cursor when the pointer stops');
-    await page.locator('html').dispatchEvent('pointerleave');
-    assert(await cursorTrail.evaluate((element) => element.style.opacity === '0'), 'The fluid cursor hides on pointer exit');
-    await page.mouse.move(261, 320);
-    await page.waitForFunction(() => document.querySelector('.cursor-trail').style.opacity === '1');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await cursorTrail.waitFor({ state: 'hidden' });
-    checks.push('The fluid cursor hides when reduced motion is enabled at runtime');
+  if (await page.evaluate(() => globalThis.matchMedia('(hover: hover) and (pointer: fine)').matches)) {
+    for (const [locator, file, fallback] of [
+      [page.locator('html'), 'arrow', 'default'],
+      [page.locator('#home h1'), 'text', 'text'],
+      [page.getByRole('button', { name: 'View Projects' }), 'hand', 'pointer'],
+    ]) {
+      const cursor = await locator.evaluate((element) => globalThis.getComputedStyle(element).cursor);
+      assert(cursor.includes(`/cursors/bibata/${file}.svg`) && cursor.endsWith(fallback), `Bibata ${file} has a native cursor fallback`);
+    }
+
+    const bounds = await cursorGrid.boundingBox();
+    await page.mouse.move(bounds.x + 8, bounds.y + 110);
+    await gridCells.first().waitFor({ state: 'attached' });
+    assert(await gridCells.count() > 0, 'The grid responds outside the hero content column');
+    await page.waitForFunction(() => !document.querySelector('.cursor-grid__cell'));
+    checks.push('Hero grid highlights fade when the pointer stops');
   }
   return checks;
 }

@@ -1,6 +1,7 @@
 import { ArrowDown, Download, MapPin } from 'lucide-react';
 import fadawkasImg from '../assets/Fadawkas.jpeg';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { CursorGrid } from './motion/CursorGrid';
 
 export function Hero() {
   const reduced = useReducedMotion();
@@ -9,10 +10,11 @@ export function Hero() {
   };
 
   return (
-    <section id="home" className="relative pt-24 overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.8fr)] xl:grid-cols-[minmax(0,1fr)_auto] gap-10 xl:gap-20 items-center">
-          <div className="space-y-6 order-1">
+    <section id="home" className="relative overflow-hidden">
+      <div className="relative isolate pt-24 pb-12 lg:pb-16">
+        <CursorGrid />
+        <div className="relative isolate max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-16 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.8fr)] xl:grid-cols-[minmax(0,1fr)_auto] gap-10 xl:gap-20 items-center">
+          <div className="relative z-10 space-y-6 order-1">
             <p className="text-base text-gray-700 dark:text-gray-300">Hey, I'm Fadawkas,</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-notion-black dark:text-white">
               <span className="block italic font-serif">AI Engineer</span>
@@ -50,7 +52,6 @@ export function Hero() {
             <div className="relative rounded-full border border-gray-300 dark:border-white/20 p-1">
               <div className="portrait-halo" aria-hidden="true">
                 <div className="portrait-halo-inner" />
-                <div className="portrait-halo-orbit" />
               </div>
               <div className="w-56 h-56 sm:w-72 sm:h-72 xl:w-96 xl:h-96 rounded-full overflow-hidden shadow-2xl bg-gray-100 dark:bg-gray-800">
                 <img
@@ -63,8 +64,10 @@ export function Hero() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 lg:mt-16 pt-8 border-t border-gray-200 dark:border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 lg:pb-16">
+        <div className="pt-8 border-t border-gray-200 dark:border-white/10">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-6">
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">AI-Powered Systems</h2>
