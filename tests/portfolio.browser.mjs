@@ -17,7 +17,7 @@ export async function checkPortfolio(page, baseURL = 'http://localhost:4173') {
   const gridCells = cursorGrid.locator('.cursor-grid__cell');
   const gridBounds = await cursorGrid.boundingBox();
   const heroBounds = await page.locator('#home').boundingBox();
-  const summaryBounds = await page.getByRole('heading', { name: 'AI-Powered Systems' }).boundingBox();
+  const summaryBounds = await page.locator('#home').getByRole('heading', { name: 'AI Engineering' }).boundingBox();
   assert(gridBounds.x === heroBounds.x && gridBounds.width === heroBounds.width
     && gridBounds.y + gridBounds.height < summaryBounds.y, 'The grid spans the hero intro without covering the skills summary');
   await page.locator('#home h1').hover();

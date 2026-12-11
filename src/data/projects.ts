@@ -67,7 +67,7 @@ export const projects: Project[] = [
     category: 'AI / RAG',
     description:
       'A legal research assistant that uses retrieved Indonesian criminal-law documents to answer questions, with consultation history and RAG evaluation.',
-    problem: 'Support Indonesian criminal-law research by retrieving relevant legal documents for a user’s question.',
+    problem: 'Help users find relevant Indonesian criminal-law documents without needing to know which one to search first.',
     engineering: 'The application combines a React and TypeScript interface, FastAPI backend, FAISS vector index, and PostgreSQL for user accounts and consultation history. Retrieved legal passages are supplied as language-model context; RAGAS evaluation and model-comparison experiments are included.',
     techStack: ['FastAPI', 'React', 'TypeScript', 'FAISS', 'PostgreSQL', 'Docker'],
     highlight: 'Answer Relevancy: 0.801 • Context Precision: 1.00',
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     description:
       'An interview practice platform with contextual questions, recorded-answer transcription, facial-expression analysis, and background feedback processing.',
     problem: 'Help users practice interview answers and review feedback after a session.',
-    engineering: 'The React and TypeScript frontend connects to an Express API and a separate FastAPI analysis service. Recorded answers are processed in the background: Whisper transcribes audio, video is analyzed for facial expressions, and results are presented with structured feedback.',
+    engineering: 'The React and TypeScript frontend connects to an Express API and a separate FastAPI analysis service. A background service transcribes recorded answers with Whisper, analyzes facial expressions in the video, and returns the results alongside structured feedback.',
     techStack: ['React', 'TypeScript', 'Express.js', 'FastAPI', 'MongoDB', 'OpenAI Whisper', 'Docker'],
     highlight: 'Recorded-Answer Transcription • Background Analysis',
     highlightType: 'Implemented capability',
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     description:
       'A meetup planner for Jabodetabek that suggests where to meet based on how far each person would travel by car or motorcycle.',
     problem: 'A midpoint on the map can still leave someone with a much longer trip by road.',
-    engineering: 'A SvelteKit app uses Leaflet for the interactive map and Photon for address search. The server samples candidate meeting points, snaps them to roads, and uses Valhalla distance matrices to shortlist them. It verifies the leading candidates with actual routes and ranks them by either the shortest longest trip or the smallest gap between the shortest and longest trips.',
+    engineering: 'A SvelteKit app uses Leaflet for the interactive map and Photon for address search. The server samples candidate meeting points, snaps them to roads, and uses Valhalla distance matrices to shortlist them. It verifies the leading candidates with actual routes and ranks them by either minimizing the farthest person’s trip or narrowing the gap between the shortest and longest trips.',
     limitation: 'Middy recommends the best spot among the candidates it checks. It compares road distance, not travel time, traffic, or toll costs.',
     techStack: ['SvelteKit', 'TypeScript', 'Leaflet', 'Valhalla', 'OpenStreetMap', 'Photon'],
     highlight: 'Minimize the Longest Trip • Balance Travel Distances',
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     description:
       'A research project comparing SVM and KNN for rainfall classification and flood-risk assessment in Jakarta, evaluated using stratified cross-validation.',
     problem: 'Compare SVM and KNN for rainfall classification and flood-risk assessment in Jakarta.',
-    engineering: 'The research workflow covers data preparation, model training, parameter experiments, and evaluation using Stratified K-Fold Cross Validation. The dataset and experiment notebooks are included in the repository.',
+    engineering: 'The research workflow covers data preparation, model training, parameter experiments, and evaluation using stratified k-fold cross-validation. The dataset and experiment notebooks are included in the repository.',
     techStack: ['Python', 'Scikit-learn', 'SVM', 'KNN', 'Machine Learning'],
     highlight: 'SVM 90.19% • KNN 88.32% Accuracy',
     highlightType: 'Reported metric',

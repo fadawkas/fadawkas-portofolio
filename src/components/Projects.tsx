@@ -24,8 +24,7 @@ export function Projects() {
         <div className="mb-10 lg:mb-12 max-w-2xl">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-bold uppercase tracking-tight text-notion-black dark:text-white mb-4">Projects</h2>
           <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-            A curated set of projects across full-stack development, applied technology, and AI,
-            blending technical depth with practical, real-world solutions.
+            A selection of projects across full-stack development, infrastructure, and applied AI.
           </p>
         </div>
         <ProjectShowcase projects={projects} onViewDetails={handleViewDetails} />

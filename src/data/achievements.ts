@@ -8,19 +8,19 @@ export const achievements: Achievement[] = [
   {
     title: 'Best Paper - SENAMIKA 2024',
     description:
-      'Awarded for presenting a well-researched and impactful computer science paper on machine learning for flood prediction.',
+      'Compared two methods for classifying rainfall to inform flood-risk assessment in Jakarta.',
     year: '2024',
   },
   {
     title: 'Best Presenter - SENAMIKA 2024',
     description:
-      'Recognized for delivering an outstanding research presentation at a national-level seminar on computer science applications.',
+      'Presented the Jakarta flood-risk study at a national computer science seminar.',
     year: '2024',
   },
   {
     title: 'GPA 3.87 - Informatics',
     description:
-      'Graduated from UPN Veteran Jakarta, Faculty of Computer Science with a strong academic record.',
+      'Graduated in Informatics from the Faculty of Computer Science at UPN “Veteran” Jakarta.',
     year: '2025',
   },
 ];

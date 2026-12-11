@@ -9,11 +9,10 @@ export function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
         <div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight text-notion-black dark:text-white mb-6">
-            Let's build something <span className="font-serif italic text-gray-600 dark:text-gray-400">together.</span>
+            Let’s build something <span className="font-serif italic text-gray-600 dark:text-gray-400">together.</span>
           </h2>
           <p className="text-base leading-relaxed text-gray-600 dark:text-gray-300 max-w-lg">
-            I'm open to AI engineering, backend engineering, full-stack, and
-            production AI workflow opportunities.
+            Open to AI engineering, backend engineering, and full-stack roles. Get in touch by email or LinkedIn.
           </p>
         </div>
         <div>
@@ -35,7 +34,7 @@ export function Contact() {
             );
           })}
           <div className="mt-8">
-            <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Prefer WhatsApp? Message me at</p>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Also available on WhatsApp</p>
             <a href="https://wa.me/6285186861325" target="_blank" rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-notion-black dark:text-white hover:underline underline-offset-4">
               <MessageCircle aria-hidden="true" className="w-5 h-5" /> +62 851-8686-1325

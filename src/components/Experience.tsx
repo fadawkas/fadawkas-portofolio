@@ -9,8 +9,7 @@ export function Experience() {
           <div>
             <h2 className="text-3xl sm:text-4xl font-sans font-bold uppercase tracking-tight text-notion-black dark:text-white mb-4">Work history</h2>
             <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg">
-              Engineering experience across agentic AI workflows, voice systems,
-              backend integrations, RAG pipelines, and API development.
+              Professional experience across AI applications, backend services, and the integrations and environments that keep them running.
             </p>
           </div>
           <div className="space-y-8">

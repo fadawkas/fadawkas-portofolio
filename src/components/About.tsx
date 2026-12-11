@@ -51,17 +51,10 @@ export function About() {
             {/* Bio */}
             <div className="space-y-6 lg:space-y-8 text-gray-600 dark:text-gray-300 leading-relaxed text-justify">
               <p>
-                I’m Fadawkas, an AI Engineer who enjoys turning complex ideas into useful software.
-                My work brings together AI, backend engineering, and full-stack development. I build
-                LLM workflows, connect agents to tools and external services, and develop the APIs
-                and applications that support them.
+                My work brings together AI engineering, backend services, and full-stack development. That means designing LLM workflows, connecting agents to tools and external services, and developing the APIs and web applications that make those capabilities useful.
               </p>
               <p>
-                I’m interested in how systems fit together, how AI uses context, how
-                services communicate, and how background tasks are coordinated. I graduated in
-                Informatics from UPN “Veteran” Jakarta, where I also explored machine learning
-                research and student leadership. My approach is to build with purpose, keep software
-                understandable, and improve through hands-on work.
+                What interests me most is how systems fit together: how AI uses context, how services communicate, and how background tasks are coordinated. Studying Informatics at UPN “Veteran” Jakarta gave me room to explore machine learning research and student leadership. The same approach guides my work today: start with a clear purpose, keep the software understandable, and learn by putting it to use.
               </p>
             </div>
 
@@ -75,9 +68,9 @@ export function About() {
               </div>
               <div className="py-2">
                 <div className="text-2xl font-bold text-notion-black dark:text-white mb-1 tabular-nums">
-                  <NumberTicker target={1} />
+                  <NumberTicker target={2} />
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">Year Experience</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">Research Awards</div>
               </div>
               <div className="py-2">
                 <div className="text-2xl font-bold text-notion-black dark:text-white mb-1 tabular-nums">

@@ -82,6 +82,9 @@ export function ProjectDetailsDialog({ project, isOpen, onClose, openerRef }: Pr
 
   if (!project) return null;
 
+  const isMetric = project.highlightType === 'Reported metric';
+  const highlights = project.highlight.split(' • ');
+
   return createPortal((
     <AnimatePresence mode="wait">
       {isOpen && (
@@ -149,14 +152,25 @@ export function ProjectDetailsDialog({ project, isOpen, onClose, openerRef }: Pr
                   <p className="max-w-[65ch] text-base leading-relaxed text-gray-700 dark:text-gray-200 sm:text-xl">
                     {project.description}
                   </p>
-                  <section aria-label={project.highlightType} className="border-y border-light-border py-5 dark:border-white/15 sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-5">
-                    <h3 className="mb-2 text-sm font-semibold text-gray-600 dark:text-gray-300 sm:mb-0 sm:pt-1.5">{project.highlightType}</h3>
-                    <div>
-                      <p className="text-pretty text-lg font-semibold leading-snug tracking-tight text-notion-black dark:text-white sm:text-2xl">{project.highlight}</p>
-                      {project.highlightType === 'Reported metric' && (
-                        <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">Reported project evaluation result. See the repository for evaluation details and context.</p>
-                      )}
-                    </div>
+                  <section aria-labelledby="project-highlights-title" className="space-y-2 border-y border-light-border py-4 dark:border-white/15 sm:py-5">
+                    <h3 id="project-highlights-title" className="text-base font-semibold text-notion-black dark:text-white">
+                      {isMetric ? 'Evaluation results' : 'Key capabilities'}
+                    </h3>
+                    {highlights.length > 1 ? (
+                      <ul className="flex flex-col gap-y-1 text-sm leading-relaxed text-gray-700 dark:text-gray-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-base">
+                        {highlights.map((highlight) => (
+                          <li key={highlight} className="flex items-baseline gap-2">
+                            <span aria-hidden="true" className="relative -top-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-focus dark:bg-accent" />
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="max-w-[65ch] text-sm leading-relaxed text-gray-700 dark:text-gray-200 sm:text-base">{project.highlight}</p>
+                    )}
+                    {isMetric && (
+                      <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">Reported project evaluation result. See the repository for evaluation details and context.</p>
+                    )}
                   </section>
                 </div>
 

@@ -15,14 +15,14 @@ export function Hero() {
         <CursorGrid />
         <div className="relative isolate max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-16 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.8fr)] xl:grid-cols-[minmax(0,1fr)_auto] gap-10 xl:gap-20 items-center">
           <div className="relative z-10 space-y-6 order-1">
-            <p className="text-base text-gray-700 dark:text-gray-300">Hey, I'm Fadawkas,</p>
+            <p className="text-base text-gray-700 dark:text-gray-300">Hey, Fadawkas here.</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-notion-black dark:text-white">
               <span className="block italic font-serif">AI Engineer</span>
               <span className="block text-gray-700 dark:text-gray-300">&amp; Full-Stack</span>
               <span className="block">Developer</span>
             </h1>
             <p className="text-lg text-gray-700 dark:text-gray-300 max-w-md leading-relaxed text-justify">
-              I build agentic AI workflows, tool integrations, and the backend services behind useful LLM and full-stack applications.
+              Full-stack applications, backend services, and applied AI—from designing APIs and integrating AI workflows to deploying and maintaining systems in production.
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-300">
               <div className="flex items-center gap-1.5">
@@ -70,27 +70,27 @@ export function Hero() {
         <div className="pt-8 border-t border-gray-200 dark:border-white/10">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-6">
             <div>
-              <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">AI-Powered Systems</h2>
+              <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">AI Engineering</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Building LLM applications, RAG pipelines, and tool-calling agents, with interests in workflow automation and voice AI.
+                LLM applications, retrieval-augmented generation (RAG), and tool-calling agents for workflow automation and real-time voice.
               </p>
             </div>
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Full-Stack Development</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Building web applications with Python and JavaScript, connecting interfaces, APIs, and databases.
+                Complete web applications, spanning responsive interfaces, REST APIs, authentication, databases, and background processing.
               </p>
             </div>
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Infrastructure &amp; Deployment</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Configuring Docker environments and staging setups for connected frontend, backend, and AI services.
+                Containerized services, infrastructure monitoring, and staging and production environments for testing, deployment, and ongoing maintenance.
               </p>
             </div>
             <div>
-              <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Research &amp; Innovation</h2>
+              <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Applied Research</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Best Presenter and Best Paper at SENAMIKA 2024, with published research on machine learning applications.
+                Applied machine learning and model evaluation. Research on rainfall classification for flood-risk assessment earned Best Paper and Best Presenter at SENAMIKA 2024.
               </p>
             </div>
           </div>

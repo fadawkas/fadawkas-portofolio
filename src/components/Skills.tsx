@@ -18,7 +18,7 @@ export function Skills() {
             Technologies
           </h2>
           <p className="text-base text-gray-600 dark:text-gray-300 max-w-2xl">
-            Technologies and tools I use to build AI-powered and production-oriented applications.
+            Languages and tools used across professional work and personal projects.
           </p>
         </motion.div>
 
