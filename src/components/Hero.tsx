@@ -22,7 +22,7 @@ export function Hero() {
               <span className="block">Developer</span>
             </h1>
             <p className="text-lg text-gray-700 dark:text-gray-300 max-w-md leading-relaxed text-justify">
-              Full-stack applications, backend services, and applied AI—from designing APIs and integrating AI workflows to deploying and maintaining systems in production.
+              Full-stack development, backend engineering, and applied AI, from application design to production.
             </p>
             <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-300">
               <div className="flex items-center gap-1.5">
@@ -72,25 +72,25 @@ export function Hero() {
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">AI Engineering</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                LLM applications, retrieval-augmented generation (RAG), and tool-calling agents for workflow automation and real-time voice.
+                AI applications, agent workflows, and automation.
               </p>
             </div>
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Full-Stack Development</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Complete web applications, spanning responsive interfaces, REST APIs, authentication, databases, and background processing.
+                Web applications that connect user interfaces, backend services, and databases.
               </p>
             </div>
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Infrastructure &amp; Deployment</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Containerized services, infrastructure monitoring, and staging and production environments for testing, deployment, and ongoing maintenance.
+                Service deployment, monitoring, and maintenance across staging and production.
               </p>
             </div>
             <div>
               <h2 className="text-base font-semibold text-notion-black dark:text-white mb-2">Applied Research</h2>
               <p className="max-w-lg text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Applied machine learning and model evaluation. Research on rainfall classification for flood-risk assessment earned Best Paper and Best Presenter at SENAMIKA 2024.
+                Applied machine learning, experimentation, and model evaluation.
               </p>
             </div>
           </div>
