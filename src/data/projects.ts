@@ -24,7 +24,6 @@ import ragLaw2 from '../assets/projects/rag-law-2.webp';
 import ragLaw3 from '../assets/projects/rag-law-3.webp';
 import infraMon1 from '../assets/projects/infra-mon-1.webp';
 import infraMon2 from '../assets/projects/infra-mon-2.webp';
-import infraMon3 from '../assets/projects/infra-mon-3.webp';
 import shish1 from '../assets/projects/shish-1.webp';
 import shish2 from '../assets/projects/shish-2.webp';
 import shish3 from '../assets/projects/shish-3.webp';
@@ -104,7 +103,7 @@ export const projects: Project[] = [
     techStack: ['Go', 'React', 'PostgreSQL', 'SSE', 'Docker Compose'],
     highlight: 'Real-Time Monitoring • Alert Engine',
     highlightType: 'Implemented capability',
-    images: [infraMon1, infraMon2, infraMon3],
+    images: [infraMon1, infraMon2],
     links: {
       github: 'https://github.com/fadawkas/heimops',
     },
